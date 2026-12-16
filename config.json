@@ -1,5 +1,6 @@
 {
   "defaultStyle": "story",
   "apkUrl": "https://raw.githubusercontent.com/klbha779-source/-tts-abbas/main/TTS-Abbas.apk",
-  "updateUrl": "https://raw.githubusercontent.com/klbha779-source/-tts-abbas/main/version.json"
+  "updateUrl": "https://raw.githubusercontent.com/klbha779-source/-tts-abbas/main/version.json",
+  "defaultVoice": "voice_02c2df1fa598dd887a6f5ae160252e28c6e1c5840642425d847533ad084f6ad5"
 }

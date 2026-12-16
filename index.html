@@ -303,6 +303,7 @@ let KEYS = loadLS(LS.keys, []);
 let META = loadLS(LS.meta, {});
 let USE = loadLS(LS.use, { chars: 0, calls: 0 });
 let VOICES = [];
+let DEFAULT_VOICE = '';
 let PLAN = [];
 const activeKey = () => (KEYS.find(k => k.active) || KEYS[0] || {}).key || '';
 
@@ -494,11 +495,14 @@ async function sampleVoice(v, btn) {
 
 function renderSelects() {
   ['#gVoice', '#dVoice'].forEach(sel => {
-    const s = $(sel), keep = s.value;
+    const s = $(sel), keep = s.value || loadLS('tts.voice', '');
     s.innerHTML = '';
     const none = make('option'); none.value = ''; none.textContent = '— صوت افتراضي —'; s.appendChild(none);
     VOICES.forEach(v => { const o = make('option'); o.value = v.voice_id; o.textContent = v.title; s.appendChild(o); });
-    if (keep) s.value = keep;
+    const has = v => v && Array.prototype.some.call(s.options, o => o.value === v);
+    if (has(keep)) s.value = keep;
+    else if (has(DEFAULT_VOICE)) s.value = DEFAULT_VOICE;
+    s.onchange = () => saveLS('tts.voice', s.value);
   });
 }
 
@@ -776,6 +780,7 @@ async function boot() {
     saveLS(LS.keys, KEYS);
   }
   if (cfg.defaultStyle) $('#dStyle').value = cfg.defaultStyle;
+  if (cfg.defaultVoice) DEFAULT_VOICE = cfg.defaultVoice;
   if (cfg.apkUrl && $('#apkLink')) $('#apkLink').href = cfg.apkUrl;
   if (window.Native && $('#apkPanel')) $('#apkPanel').hidden = true;
 

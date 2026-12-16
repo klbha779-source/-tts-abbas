@@ -790,8 +790,9 @@ async function checkUpdate(cfg) {
     const r = await fetch(cfg.updateUrl, { cache: 'no-store' });
     if (!r.ok) return;
     const v = await r.json();
-    const cur = (window.Native && window.Native.versionCode) ? Number(window.Native.versionCode()) : 0;
-    if (!cur || !v.versionCode || Number(v.versionCode) <= cur) return;
+    if (!(window.Native && window.Native.versionCode)) return;
+    const cur = Number(window.Native.versionCode());
+    if (!v.versionCode || Number(v.versionCode) <= cur) return;
     $('#updTxt').textContent = 'إصدار جديد v' + (v.versionName || v.versionCode);
     $('#updBtn').onclick = () => {
       const url = v.apkUrl || cfg.apkUrl;
